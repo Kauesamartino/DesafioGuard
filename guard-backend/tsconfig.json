@@ -20,6 +20,12 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitAny": false,
     "strictBindCallApply": false,
-    "noFallthroughCasesInSwitch": false
-  }
+    "noFallthroughCasesInSwitch": false,
+
+  },
+  "include": [
+    "src", 
+    "prisma",
+    "node_modules/@prisma/client"
+  ],
 }
