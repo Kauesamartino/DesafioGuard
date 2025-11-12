@@ -1,0 +1,19 @@
+services:
+
+  # define o nome do Service para o banco de dados Postgres 
+  db:
+    container_name: guard-postgres
+    # Realiza o Pull da imagem Pública do Postgres versão 15 com Alpine Linux
+    image: postgres:15-alpine
+    restart: always
+
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_DB: guard
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - "db-data:/var/lib/postgresql/data"
+
+volumes:
+  db-data:
