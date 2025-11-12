@@ -1,8 +1,9 @@
-import { Body, Controller, Post, UsePipes, ValidationPipe } from '@nestjs/common';
+import { Body, Controller, Post, UsePipes } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CreateUserDto, LoginUserDto } from './dto';
 import { UserService } from './user.service';
 import { UserRO } from './user.interface';
+import { ValidationPipe } from '../shared/pipes/validation.pipe';
 
 @ApiBearerAuth()
 @ApiTags('users')
