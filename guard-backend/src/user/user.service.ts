@@ -1,10 +1,16 @@
-import { Injectable, HttpException } from '@nestjs/common';
+import { Injectable, HttpException, HttpStatus } from '@nestjs/common';
 import * as argon2 from 'argon2';
 const jwt = require('jsonwebtoken');
 import { SECRET } from '../config';
 import { PrismaService } from '../shared/services/prisma.service';
-import { LoginUserDto } from './dto';
+import { CreateUserDto, LoginUserDto } from './dto';
 
+const select = {
+  email: true,
+  username: true,
+  bio: true,
+  image: true
+};
 
 @Injectable()
 export class UserService {
@@ -12,6 +18,31 @@ export class UserService {
     constructor(
         private prisma: PrismaService
     ) { }
+
+    async create(dto: CreateUserDto): Promise<any> {
+        const { username, email, password } = dto;
+
+        const userNotUnique = await this.prisma.user.findOne({
+            where: { email }
+        });
+
+        if (userNotUnique) {
+            const errors = { email: 'Email já em uso' };
+            throw new HttpException({message: 'Dados inválidos', errors}, HttpStatus.BAD_REQUEST);
+        }
+
+        const hashedPassword = await argon2.hash(password);
+
+        const data = {
+            username,
+            email,
+            password: hashedPassword
+        }
+
+        const user = await this.prisma.user.create({ data, select });
+
+        return { user };
+    }
 
     async login(payload: LoginUserDto): Promise<any> {
         const _user = await this.prisma.user.findOne({
