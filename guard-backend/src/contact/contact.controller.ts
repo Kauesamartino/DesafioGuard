@@ -45,4 +45,9 @@ export class ContactController {
     async delete(@User('id') userId: number, @Param() params) {
         return await this.contactService.delete(userId, params.id);
     }
+
+    @Get(':id')
+    async findById(@User('id') userId: number, @Param('id') id: number) {
+        return await this.contactService.findById(userId, id);
+    }
 }
