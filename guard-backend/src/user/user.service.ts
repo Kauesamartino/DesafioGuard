@@ -7,9 +7,7 @@ import { CreateUserDto, LoginUserDto } from './dto';
 
 const select = {
   email: true,
-  username: true,
-  bio: true,
-  image: true
+  username: true
 };
 
 @Injectable()
