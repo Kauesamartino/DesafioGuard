@@ -1,4 +1,4 @@
-import { Controller, Get, Query, Post, Body, Put, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Query, Post, Body, Put, Param, Delete, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { ContactRO } from './contact.interface';
 import { User } from 'src/user/user.decorator';
@@ -21,7 +21,7 @@ export class ContactController {
     }
 
     @ApiOperation({ summary: 'Create a contact' })
-    @ApiResponse({ status: 201, description: 'Cria um novo contato.'})
+    @ApiResponse({ status: 201, description: 'Contato criado.'})
     @ApiResponse({ status: 403, description: 'Forbidden.' })
     @ApiBody({ type: CreateContactDto })
     @Post()
@@ -30,7 +30,7 @@ export class ContactController {
     }
 
     @ApiOperation({ summary: 'Update a contact' })
-    @ApiResponse({ status: 200, description: 'Atualiza um contato existente.'})
+    @ApiResponse({ status: 200, description: 'Contato atualizado.'})
     @ApiResponse({ status: 403, description: 'Forbidden.' })
     @Put(':id')
     async update(@User('id') userId: number, @Param() params, @Body('contact') contactData: UpdateContactDto) {
@@ -38,7 +38,7 @@ export class ContactController {
     }
 
     @ApiOperation({ summary: 'Delete a contact' })
-    @ApiResponse({ status: 200, description: 'Deleta um contato existente.'})
+    @ApiResponse({ status: 200, description: 'Contato deletado.'})
     @ApiResponse({ status: 403, description: 'Forbidden.' })
     @ApiBody({ type: CreateContactDto })
     @Delete(':id')

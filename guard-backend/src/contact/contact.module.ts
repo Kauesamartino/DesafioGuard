@@ -21,11 +21,6 @@ import { ContactService } from './contact.service';
 export class ContactModule implements NestModule {
     public configure (consumer: MiddlewareConsumer) {
         consumer.apply(AuthMiddleware)
-        .forRoutes(
-            {path: 'contacts', method: RequestMethod.GET},
-            {path: 'contacts', method: RequestMethod.POST},
-            {path: 'contacts/:id', method: RequestMethod.PUT},
-            {path: 'contacts/:id', method: RequestMethod.DELETE},
-        )
+        .forRoutes(ContactController)
     }
 }
