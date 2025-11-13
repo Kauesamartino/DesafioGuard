@@ -1,4 +1,4 @@
-import { PrismaClient } from '.prisma/client/default';
+import { PrismaClient } from '@prisma/client';
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 
 @Injectable()
@@ -9,7 +9,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
 
     async onModuleInit() {
         try {
-            await this.connect();
+            await this.$connect();
         } catch (e) {
             console.error(e);
         }
