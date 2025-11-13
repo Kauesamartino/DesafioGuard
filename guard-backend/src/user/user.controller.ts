@@ -13,14 +13,14 @@ export class UserController {
     constructor (private readonly userService: UserService) {}
 
     @UsePipes(new ValidationPipe())
-    @Post('users')
-    async create(@Body('user') userData: CreateUserDto) {
-        const user = await this.userService.create(userData);
+    @Post()
+    async create(@Body() userData: CreateUserDto) {
+        return this.userService.create(userData);
     }
 
     @UsePipes(new ValidationPipe())
-    @Post('users/login')
-    async login(@Body('user') loginUserDto: LoginUserDto): Promise<UserRO> {
+    @Post('login')
+    async login(@Body() loginUserDto: LoginUserDto): Promise<UserRO> {
         return await this.userService.login(loginUserDto);
     }
 }
