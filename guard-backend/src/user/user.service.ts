@@ -22,7 +22,7 @@ export class UserService {
     async create(dto: CreateUserDto): Promise<any> {
         const { username, email, password } = dto;
 
-        const userNotUnique = await this.prisma.user.findOne({
+        const userNotUnique = await this.prisma.user.findUnique({
             where: { email }
         });
 
@@ -45,7 +45,7 @@ export class UserService {
     }
 
     async login(payload: LoginUserDto): Promise<any> {
-        const _user = await this.prisma.user.findOne({
+        const _user = await this.prisma.user.findUnique({
             where: { email: payload.email }
         });
 
