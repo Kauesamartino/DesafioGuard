@@ -6,7 +6,7 @@ import { UserInfo } from "../UserInfo"
 
 export const Aside = () => {
     return (
-        <aside className="flex flex-col justify-between text-center items-center py-[50px] pl-8 pr-6 w-[160px] h-[100%]">
+        <aside className="flex flex-col justify-between text-center items-center py-[56px] pl-12 w-[160px] h-[100%]">
             <Link href="/">
                 <Image 
                     src={logo}
