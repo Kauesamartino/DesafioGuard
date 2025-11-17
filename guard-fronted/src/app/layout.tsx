@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
+import { Schibsted_Grotesk } from "next/font/google";
 
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"], // coloque os pesos que vai usar
+});
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -16,7 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`antialiased`}
+        className={schibsted.className}
       >
         {children}
       </body>
