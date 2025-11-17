@@ -1,8 +1,15 @@
-import { ReactNode } from "react";
+import { ButtonHTMLAttributes, ReactNode } from "react";
 
-export const Button = ({children}: { children: ReactNode }) => {
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+    children: ReactNode;
+}
+
+export const Button = ({ children, className = "", ...rest }: ButtonProps) => {
     return (
-        <button className="bg-[#303030] text-center font-semibold text-md style-normal py-4 w-full font-semibold cursor-pointer border-none hover:opacity-60 px-4 rounded-2xl">
+        <button
+            className={`bg-[#303030] text-center font-semibold text-md py-4 w-full cursor-pointer border-none hover:opacity-60 px-4 rounded-2xl ${className}`}
+            {...rest}
+            >
             {children}
         </button>
     )
