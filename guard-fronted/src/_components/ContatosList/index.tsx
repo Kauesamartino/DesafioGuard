@@ -1,5 +1,5 @@
 import { LockKeyholeOpen } from "lucide-react"
-import { Button } from "../Button"
+import { Button } from "../shared/Button"
 import { ContatosContent } from "../ContatosContent"
 import { Contato } from "../ContatosContent/Item"
 import { NameFilter } from "../NameFilter"

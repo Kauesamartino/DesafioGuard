@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from "react";
-import { ConfigEngine } from "../icons/ConfigEngine"
-import { Logout } from "../icons/Logout"
-import { ContatosIcon } from "../icons/ContatosIcon"
+import { ConfigEngine } from "../shared/icons/ConfigEngine"
+import { Logout } from "../shared/icons/Logout"
+import { ContatosIcon } from "../shared/icons/ContatosIcon"
 
 export const AsideButtons = () => {
     const [active, setActive] = useState<string | null>(null);

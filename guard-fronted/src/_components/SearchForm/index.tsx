@@ -1,4 +1,4 @@
-import { Button } from '@/_components/Button'
+import { Button } from '@/_components/shared/Button'
 
 export const SearchForm = () => {
     return (
