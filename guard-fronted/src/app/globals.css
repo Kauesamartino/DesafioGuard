@@ -27,3 +27,7 @@ body {
   scrollbar-width: none; /* Firefox */
 }
 
+input:focus {
+  outline: none;
+}
+
