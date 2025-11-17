@@ -1,0 +1,59 @@
+'use client';
+
+import { useState } from "react";
+import { AlertCircle } from "lucide-react";
+
+interface TextFieldProps {
+  label: string;
+  name: string;
+  type?: string;
+  placeholder?: string;
+  error?: string | null;
+}
+
+export function TextField({
+  label,
+  name,
+  type = "text",
+  placeholder,
+  error
+}: TextFieldProps) {
+
+  const [isFocused, setIsFocused] = useState(false);
+
+  return (
+    <div className="flex flex-col gap-1 w-full">
+      <label className="text-sm font-semibold text-white">{label}</label>
+
+      <div
+        className={`
+          w-full px-4 py-3 rounded-xl border transition-colors duration-200 
+          bg-[#1B1B1B] text-white mb-6
+          ${error
+            ? "border-red-500"
+            : isFocused
+            ? "border-[#C4F120]"
+            : "border-[#3D3D3D]"
+          }
+          ${!error && !isFocused ? "hover:border-white/50" : ""}
+        `}
+      >
+        <input
+          name={name}
+          type={type}
+          placeholder={placeholder}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          className="w-full placeholder-neutral-500 border-none focus:outline-none bg-transparent"
+        />
+      </div>
+
+      {error && (
+        <div className="flex items-center gap-2 text-red-500 text-sm mt-1">
+          <AlertCircle size={16} />
+          <span>{error}</span>
+        </div>
+      )}
+    </div>
+  );
+}
