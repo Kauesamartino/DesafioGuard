@@ -4,6 +4,7 @@ import { CreateUserDto, LoginUserDto } from './dto';
 import { UserService } from './user.service';
 import { UserRO } from './user.interface';
 import { ValidationPipe } from '../shared/pipes/validation.pipe';
+import { User } from './user.decorator';
 
 @ApiBearerAuth()
 @ApiTags('users')
@@ -24,8 +25,8 @@ export class UserController {
         return await this.userService.login(loginUserDto);
     }
 
-    @Get(':email')
-    async findByEmail(@Param('email') email: string): Promise<UserRO> {
-        return await this.userService.findByEmail(email);
+    @Get('')
+    async findByEmail(@User('id') id: number): Promise<UserRO> {
+        return await this.userService.findById(id);
     }
 }

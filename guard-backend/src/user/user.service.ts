@@ -73,14 +73,6 @@ export class UserService {
         return { user };
     }
 
-    async findByEmail(email: string): Promise<any> {
-        const user = await this.prisma.user.findUnique({
-            where: { email },
-            select: {id: true, ...select}
-        })
-        return { user };
-    }
-
     public generateJWT(user) {
         let today = new Date();
         let exp = new Date(today);
