@@ -24,13 +24,13 @@ export function TextField({
     const [isFocused, setIsFocused] = useState(false);
 
     return (
-        <div className="flex flex-col gap-1 w-full">
+        <div className="flex flex-col gap-1 w-full mb-6">
             <label className="text-sm font-semibold text-white">{label}</label>
 
             <div
                 className={`
           w-full px-4 py-3 rounded-xl border transition-colors duration-200 
-          bg-[#1B1B1B] text-white mb-6
+          bg-[#1B1B1B] text-white
           ${error
                         ? "border-red-500"
                         : isFocused
