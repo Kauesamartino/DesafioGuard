@@ -1,7 +1,18 @@
+import { useState } from "react";
 import { NameFilter } from "../NameFilter"
 import { Item, Contato } from "./Item"
+import { EditarContatoModal } from "../Modals/EditarContatoModal";
 
 export const ContatosTable = ({ contatos }: { contatos: Contato[] }) => {
+
+    const [openEditModal, setOpenEditModal] = useState(false);
+    const [selectedContato, setSelectedContato] = useState<Contato | null>(null);
+
+    function abrirModalDeEdicao(contato: Contato) {
+        setSelectedContato(contato);
+        setOpenEditModal(true);
+    }
+
     return (
         <div className="flex py-8 pb-14 gap-16 mr-16 h-[100%]">
             <NameFilter />
@@ -17,9 +28,14 @@ export const ContatosTable = ({ contatos }: { contatos: Contato[] }) => {
                 </div>
                 <div className="w-full">
                     {contatos.map((contato, index) => (
-                        <Item key={index} contato={contato} />
+                        <Item key={index} contato={contato} onEdit={abrirModalDeEdicao}/>
                     ))}
                 </div>
+                <EditarContatoModal
+                    open={openEditModal}
+                    onClose={() => setOpenEditModal(false)}
+                    contato={selectedContato}
+                />
             </div>
         </div>
     )
