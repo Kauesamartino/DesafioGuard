@@ -76,7 +76,7 @@ export class UserService {
     public generateJWT(user) {
         let today = new Date();
         let exp = new Date(today);
-        exp.setMinutes(today.getMinutes() + 15);
+        exp.setMinutes(today.getMinutes() + 45);
 
         return jwt.sign({
             id: user.id,
