@@ -9,7 +9,7 @@ export async function loginAction(prevState: any, formData: FormData): Promise<L
         const email = formData.get("email");
         const password = formData.get("password");
 
-        const response = await fetch(process.env.API_URL + "/login", {
+        const response = await fetch(process.env.API_URL + "/users/login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password }),
