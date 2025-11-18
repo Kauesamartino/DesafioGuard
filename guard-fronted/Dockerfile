@@ -1,4 +1,4 @@
-FROM node:18-alpine AS dev
+FROM node:20-alpine AS dev
 
 WORKDIR /usr/local/app
 
@@ -12,7 +12,7 @@ EXPOSE 3000
 
 CMD ["npm", "run", "dev"]
 
-FROM node:18-alpine AS builder
+FROM node:20-alpine AS builder
 
 WORKDIR /usr/local/app
 
@@ -24,7 +24,7 @@ COPY . .
 
 RUN npm run build
 
-FROM node:18-alpine AS prod
+FROM node:20-alpine AS prod
 
 WORKDIR /usr/local/app
 

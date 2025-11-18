@@ -8,10 +8,21 @@ Sistema completo com frontend Next.js, backend NestJS e banco PostgreSQL usando 
 - Docker
 - Docker Compose
 
-### Comandos para subir o ambiente
+### Deploy Rápido
+
+```bash
+# Comando único para buildar e executar tudo
+./deploy.sh
+```
+
+### Comandos Manuais
 
 ```bash
 # Subir todos os serviços em modo desenvolvimento
+docker-compose up -d
+
+# Rebuild completo (se houver problemas)
+docker-compose build --no-cache
 docker-compose up -d
 
 # Subir apenas o banco de dados
@@ -24,17 +35,13 @@ docker-compose up backend -d
 docker-compose up frontend -d
 ```
 
-### Inicializar banco de dados
+### Inicialização Automática
 
-Após subir os containers, execute as migrações:
-
-```bash
-# Executar migrações do Prisma
-./scripts/init-db.sh
-
-# OU manualmente:
-docker exec guard-backend npx prisma migrate deploy --schema=./prisma/schema.prisma
-```
+O backend agora inicializa automaticamente:
+- ✅ Aguarda PostgreSQL ficar disponível
+- ✅ Regenera cliente Prisma com env correto
+- ✅ Executa migrações automaticamente
+- ✅ Inicia aplicação
 
 ### Comandos úteis
 

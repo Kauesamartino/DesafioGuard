@@ -14,3 +14,7 @@ Dockerfile
 coverage
 .nyc_output
 dist
+*.log
+.vscode
+.DS_Store
+prisma/migrations/*.sql.bak

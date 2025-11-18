@@ -1,7 +1,7 @@
 import { Controller, Get, Query, Post, Body, Put, Param, Delete, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { ContactRO } from './contact.interface';
-import { User } from 'src/user/user.decorator';
+import { User } from '../user/user.decorator';
 import { CreateContactDto, UpdateContactDto } from './dto'
 import { ContactService } from './contact.service';
 
