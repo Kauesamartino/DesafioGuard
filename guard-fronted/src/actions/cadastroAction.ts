@@ -30,7 +30,7 @@ export async function cadastroAction(prevState: any, formData: FormData): Promis
             };
         }
 
-        const response = await fetch(process.env.API_URL + "/cadastro", {
+        const response = await fetch(process.env.API_URL + "/users", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ nome, email, senha }),

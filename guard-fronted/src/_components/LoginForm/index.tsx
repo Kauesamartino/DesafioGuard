@@ -2,7 +2,7 @@
 
 import Form from 'next/form'
 import { Button } from '../shared/Button'
-import { loginAction } from '@/actions/loginActions'
+import { loginAction } from '@/actions/loginAction'
 import { useActionState } from 'react';
 import { LoginState } from '@/types/login';
 import { TextField } from '../shared/TextField';
@@ -28,7 +28,7 @@ export function LoginForm() {
 
             <TextField
                 label="Senha"
-                name="senha"
+                name="password"
                 type="password"
                 placeholder="Senha"
                 error={"Usuário ou senha incorretos" === state.error ? state.error : null}

@@ -1,37 +1,38 @@
 import { LockKeyholeOpen, Pencil, Trash } from "lucide-react";
+import { formatPhoneValue } from "@/utils/formatPhoneValue";
 import Image from "next/image";
 
 export interface Contato {
     id: string;
-    nome: string;
-    telefone: string;
+    name: string;
+    phone: string;
     email: string;
-    foto?: string;
+    image?: string;
 }
 
 export function Item({ contato }: { contato: Contato }) {
     return (
         <div className="w-full py-6 border-b border-neutral-800 flex items-center">
             <div className="flex items-center w-90 pl-4">
-                {contato.foto ? (
+                {contato.image ? (
                     <Image
-                        src={contato.foto}
-                        alt={contato.nome}
+                        src={contato.image}
+                        alt={contato.name}
                         width={48}
                         height={48}
                         className="rounded-full object-cover"
                     />
                 ) : (
                     <div className="w-12 h-12 rounded-2xl bg-neutral-700 flex items-center justify-center">
-                        <span className="text-neutral-300">{contato.nome.charAt(0)}</span>
+                        <span className="text-neutral-300">{contato.name.charAt(0)}</span>
                     </div>
                 )}
                 <div className="ml-4">
-                    <p className="text-md font-normal text-[#E2E2E2]">{contato.nome}</p>
+                    <p className="text-md font-normal text-[#E2E2E2]">{contato.name}</p>
                 </div>
             </div>
 
-            <span className="text-md w-60 text-[#E2E2E2]">{contato.telefone}</span>
+            <span className="text-md w-60 text-[#E2E2E2]">{formatPhoneValue(contato.phone)}</span>
 
             <span className="text-md w-90 truncate text-[#E2E2E2]">
                 {contato.email}

@@ -1,10 +1,11 @@
-"use server";
+'use server';
 
+import { LoginState } from "@/types/login";
 import { cookies } from "next/headers";
-import type { LoginState } from "@/types/login";
 import { redirect } from "next/navigation";
 
 export async function loginAction(prevState: any, formData: FormData): Promise<LoginState> {
+
     try {
         const email = formData.get("email");
         const password = formData.get("password");
@@ -15,6 +16,7 @@ export async function loginAction(prevState: any, formData: FormData): Promise<L
             body: JSON.stringify({ email, password }),
         });
 
+
         if (!response.ok) {
             return {
                 error: "Usuário ou senha incorretos",
@@ -22,26 +24,28 @@ export async function loginAction(prevState: any, formData: FormData): Promise<L
             };
         }
 
-        const header = response.headers.get("Authorization");
+        const data = await response.json();
 
-        if (!header?.startsWith("Bearer ")) {
-            return { 
-                error: "Token inválido na resposta",
+
+        const token = data?.user?.token;
+
+        if (!token) {
+            return {
+                error: "Token inválido",
                 success: false
             };
         }
-
-        const token = header.replace("Bearer ", "");
-
         (await cookies()).set("token", token, {
             httpOnly: true,
             secure: true,
             path: '/',
             maxAge: 60 * 60 * 24 * 7,
-        })
+        });
 
-        redirect('/');
+
+
     } catch (err) {
         return { error: "Erro inesperado no login", success: false };
     }
+    redirect('/');
 }

@@ -16,8 +16,8 @@ export const ContatosContent = ({ contatos }: { contatos: Contato[] }) => {
                     <span className="w-60">EMAIL</span>
                 </div>
                 <div className="w-full">
-                    {contatos.map((contato) => (
-                        <Item key={contato.id} contato={contato} />
+                    {contatos.map((contato, index) => (
+                        <Item key={index} contato={contato} />
                     ))}
                 </div>
             </div>

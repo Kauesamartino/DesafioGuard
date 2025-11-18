@@ -1,5 +1,5 @@
 import { Aside } from "@/_components/Aside";
-import { ContatosList } from "@/_components/ContatosList";
+import ContatosList from "@/_components/ContatosList";
 
 export default function Home() {
   return (
