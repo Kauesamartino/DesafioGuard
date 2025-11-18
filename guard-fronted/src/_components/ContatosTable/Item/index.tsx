@@ -3,7 +3,7 @@ import { formatPhoneValue } from "@/utils/formatPhoneValue";
 import Image from "next/image";
 
 export interface Contato {
-    id: string;
+    id?: string;
     name: string;
     phone: string;
     email: string;

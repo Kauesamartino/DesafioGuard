@@ -1,7 +1,7 @@
 import { NameFilter } from "../NameFilter"
 import { Item, Contato } from "./Item"
 
-export const ContatosContent = ({ contatos }: { contatos: Contato[] }) => {
+export const ContatosTable = ({ contatos }: { contatos: Contato[] }) => {
     return (
         <div className="flex py-8 pb-14 gap-16 mr-16 h-[100%]">
             <NameFilter />

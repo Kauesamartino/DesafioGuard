@@ -1,11 +1,15 @@
 import { Aside } from "@/_components/Aside";
-import ContatosList from "@/_components/ContatosList";
+import { ContatosList } from "@/_components/ContatosList";
+import { getAllContacts } from "@/actions/contatosAction";
 
-export default function Home() {
+export default async function Home() {
+
+  const contatos = await getAllContacts();
+  
   return (
     <main className="h-[100vh] flex gap-16">
       <Aside />
-      <ContatosList />
+      <ContatosList contatos={contatos} />
     </main>
   );
 }

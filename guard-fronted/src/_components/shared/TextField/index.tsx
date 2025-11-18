@@ -8,6 +8,7 @@ interface TextFieldProps {
     name: string;
     type?: string;
     placeholder?: string;
+    value?: string;
     error?: string | null;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
@@ -17,6 +18,7 @@ export function TextField({
     name,
     type = "text",
     placeholder,
+    value,
     error,
     onChange
 }: TextFieldProps) {
@@ -44,6 +46,7 @@ export function TextField({
                     name={name}
                     type={type}
                     placeholder={placeholder}
+                    value={value}
                     onFocus={() => setIsFocused(true)}
                     onBlur={() => setIsFocused(false)}
                     className="w-full placeholder-neutral-500 border-none focus:outline-none bg-transparent"
