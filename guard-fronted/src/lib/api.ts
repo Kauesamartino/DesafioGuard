@@ -1,9 +1,11 @@
 "use server";
 
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 export async function apiFetch(input: string, init: RequestInit = {}) {
-    const token = (await cookies()).get("token")?.value;
+    const cookieStore = await cookies();
+    const token = cookieStore.get("token")?.value;
 
     const headers = {
         ...(init.headers || {}),
@@ -17,8 +19,16 @@ export async function apiFetch(input: string, init: RequestInit = {}) {
 
     console.log("🔗 [apiFetch] URL final:", url);
 
-    return fetch(url, {
+    const response = await fetch(url, {
         ...init,
         headers,
     });
+
+    if (response.status === 401) {
+        cookieStore.delete("token");
+
+        redirect("/Login");
+    }
+
+    return response;
 }
