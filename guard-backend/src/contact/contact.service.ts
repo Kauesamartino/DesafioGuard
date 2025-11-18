@@ -69,9 +69,9 @@ export class ContactService {
         return { contact };
     }
 
-    async delete(userId: number, contactId: number): Promise<any> {
+    async delete(userId: number, contactEmail: string): Promise<any> {
         return await this.prisma.contact.delete({
-            where: { id: contactId, userId }
+            where: { email: contactEmail, userId }
         });
     }
 

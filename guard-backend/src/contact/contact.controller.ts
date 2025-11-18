@@ -41,9 +41,9 @@ export class ContactController {
     @ApiResponse({ status: 200, description: 'Contato deletado.'})
     @ApiResponse({ status: 403, description: 'Forbidden.' })
     @ApiBody({ type: CreateContactDto })
-    @Delete(':id')
+    @Delete(':email')
     async delete(@User('id') userId: number, @Param() params) {
-        return await this.contactService.delete(userId, params.id);
+        return await this.contactService.delete(userId, params.email);
     }
 
     @Get(':id')
