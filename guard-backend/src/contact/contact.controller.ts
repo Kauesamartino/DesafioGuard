@@ -32,9 +32,9 @@ export class ContactController {
     @ApiOperation({ summary: 'Update a contact' })
     @ApiResponse({ status: 200, description: 'Contato atualizado.'})
     @ApiResponse({ status: 403, description: 'Forbidden.' })
-    @Put(':id')
+    @Put(':email')
     async update(@User('id') userId: number, @Param() params, @Body('contact') contactData: UpdateContactDto) {
-        return await this.contactService.update(userId, params.id, contactData);
+        return await this.contactService.update(userId, params.email, contactData);
     }
 
     @ApiOperation({ summary: 'Delete a contact' })

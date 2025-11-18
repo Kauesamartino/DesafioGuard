@@ -62,8 +62,8 @@ export class ContactService {
         return { contact };
     }
 
-    async update(userId: number, contactId: number, dto: UpdateContactDto): Promise<any> {
-        const where = { id : contactId, userId };
+    async update(userId: number, contactEmail: string, dto: UpdateContactDto): Promise<any> {
+        const where = { email: contactEmail, userId };
         const contact = await this.prisma.contact.update({ where, data: dto, select });
 
         return { contact };
