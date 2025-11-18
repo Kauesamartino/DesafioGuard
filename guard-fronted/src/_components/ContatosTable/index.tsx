@@ -2,15 +2,22 @@ import { useState } from "react";
 import { NameFilter } from "../NameFilter"
 import { Item, Contato } from "./Item"
 import { EditarContatoModal } from "../Modals/EditarContatoModal";
+import { DeletarContatoModal } from "../Modals/DeletarContatoModal";
 
 export const ContatosTable = ({ contatos }: { contatos: Contato[] }) => {
 
     const [openEditModal, setOpenEditModal] = useState(false);
+    const [openDeleteModal, setOpenDeleteModal] = useState(false);
     const [selectedContato, setSelectedContato] = useState<Contato | null>(null);
 
     function abrirModalDeEdicao(contato: Contato) {
         setSelectedContato(contato);
         setOpenEditModal(true);
+    }
+
+    function abrirModalDeExclusao(contato: Contato) {
+        setSelectedContato(contato);
+        setOpenDeleteModal(true);
     }
 
     return (
@@ -28,12 +35,17 @@ export const ContatosTable = ({ contatos }: { contatos: Contato[] }) => {
                 </div>
                 <div className="w-full">
                     {contatos.map((contato, index) => (
-                        <Item key={index} contato={contato} onEdit={abrirModalDeEdicao}/>
+                        <Item key={index} contato={contato} onEdit={abrirModalDeEdicao} onDelete={abrirModalDeExclusao}/>
                     ))}
                 </div>
                 <EditarContatoModal
                     open={openEditModal}
                     onClose={() => setOpenEditModal(false)}
+                    contato={selectedContato}
+                />
+                <DeletarContatoModal
+                    open={openDeleteModal}
+                    onClose={() => setOpenDeleteModal(false)}
                     contato={selectedContato}
                 />
             </div>

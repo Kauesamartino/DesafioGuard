@@ -10,7 +10,7 @@ export interface Contato {
     image?: string;
 }
 
-export function Item({ contato, onEdit }: { contato: Contato; onEdit: (contato: Contato) => void }) {
+export function Item({ contato, onEdit, onDelete }: { contato: Contato; onEdit: (contato: Contato) => void; onDelete: (contato: Contato) => void }) {
     return (
         <div className="w-full py-6 border-b border-neutral-800 flex items-center">
             <div className="flex items-center w-90 pl-4">
@@ -44,7 +44,7 @@ export function Item({ contato, onEdit }: { contato: Contato; onEdit: (contato: 
                     Editar
                 </button>
 
-                <button className="p-2 rounded-lg bg-transparent border border-[#303030] hover:bg-neutral-700 transition cursor-pointer">
+                <button onClick={() => onDelete(contato)} className="p-2 rounded-lg bg-transparent border border-[#303030] hover:bg-neutral-700 transition cursor-pointer">
                     <Trash size={16} />
                 </button>
 
