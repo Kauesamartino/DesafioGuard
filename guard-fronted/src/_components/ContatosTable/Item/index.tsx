@@ -1,6 +1,7 @@
 import { LockKeyholeOpen, Pencil, Trash } from "lucide-react";
 import { formatPhoneValue } from "@/utils/formatPhoneValue";
 import Image from "next/image";
+import { useViewStore } from "@/hooks/useViewStore";
 
 export interface Contato {
     id?: string;
@@ -11,6 +12,14 @@ export interface Contato {
 }
 
 export function Item({ contato, onEdit, onDelete }: { contato: Contato; onEdit: (contato: Contato) => void; onDelete: (contato: Contato) => void }) {
+
+    const unlocked = useViewStore((s) => s.unlocked);
+
+    const masked = "********";
+
+    const phone = unlocked ? contato.phone : masked;
+    const email = unlocked ? contato.email : masked;
+
     return (
         <div className="w-full py-6 border-b border-neutral-800 flex items-center">
             <div className="flex items-center w-90 pl-4">
@@ -32,10 +41,10 @@ export function Item({ contato, onEdit, onDelete }: { contato: Contato; onEdit: 
                 </div>
             </div>
 
-            <span className="text-md w-60 text-[#E2E2E2]">{formatPhoneValue(contato.phone)}</span>
+            <span className="text-md w-60 text-[#E2E2E2]">{formatPhoneValue(phone)}</span>
 
             <span className="text-md w-90 truncate text-[#E2E2E2]">
-                {contato.email}
+                {email}
             </span>
 
             <div className="flex items-center gap-3">
