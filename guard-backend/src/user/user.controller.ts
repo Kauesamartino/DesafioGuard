@@ -1,4 +1,4 @@
-import { Body, Controller, Post, UsePipes } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, UsePipes } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CreateUserDto, LoginUserDto } from './dto';
 import { UserService } from './user.service';
@@ -22,5 +22,10 @@ export class UserController {
     @Post('login')
     async login(@Body() loginUserDto: LoginUserDto): Promise<UserRO> {
         return await this.userService.login(loginUserDto);
+    }
+
+    @Get(':email')
+    async findByEmail(@Param('email') email: string): Promise<UserRO> {
+        return await this.userService.findByEmail(email);
     }
 }
