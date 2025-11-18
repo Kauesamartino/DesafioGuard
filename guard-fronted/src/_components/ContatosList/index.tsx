@@ -17,7 +17,6 @@ export function ContatosList() {
   const [filteredContacts, setFilteredContacts] = useState<Contato[]>([]);
   const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState<string>("");
-
   const [openAdd, setOpenAdd] = useState(false);
   const [openPass, setOpenPass] = useState(false);
   const unlocked = useViewStore((state) => state.unlocked);
@@ -69,7 +68,7 @@ export function ContatosList() {
               else setOpenPass(true);
             }}
           >
-            {unlocked ? <LockKeyholeIcon /> : <LockKeyholeOpen />}
+            {unlocked ? <LockKeyholeOpen /> : <LockKeyholeIcon /> }
           </button>
         </div>
       </div>
@@ -80,7 +79,10 @@ export function ContatosList() {
           <div className="mb-4 px-4 py-2 bg-transparent text-white font-bold text-lg border-b border-[#303030]">
             {selectedLetter ? `${selectedLetter}` : ""}
           </div>
-          <ContatosTable contatos={filteredContacts} />
+          <ContatosTable
+            contatos={filteredContacts}
+            onUnlock={() => setOpenPass(true)}
+          />
         </div>
       </div>
     </main>

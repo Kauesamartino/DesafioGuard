@@ -1,7 +1,8 @@
-import { LockKeyholeOpen, Pencil, Trash } from "lucide-react";
+import { LockKeyholeIcon, LockKeyholeOpen, Pencil, Trash } from "lucide-react";
 import { formatPhoneValue } from "@/utils/formatPhoneValue";
 import Image from "next/image";
 import { useViewStore } from "@/hooks/useViewStore";
+import { useState } from "react";
 
 export interface Contato {
     id?: string;
@@ -11,14 +12,16 @@ export interface Contato {
     image?: string;
 }
 
-export function Item({ contato, onEdit, onDelete }: { contato: Contato; onEdit: (contato: Contato) => void; onDelete: (contato: Contato) => void }) {
-
-    const unlocked = useViewStore((s) => s.unlocked);
+export function Item({ contato, onEdit, onDelete, onUnlock }: { contato: Contato; onEdit: (contato: Contato) => void; onDelete: (contato: Contato) => void; onUnlock?: () => void }) {
 
     const masked = "********";
 
+    const unlocked = useViewStore((state) => state.unlocked);
+    const lock = useViewStore((state) => state.lock);
+
     const phone = unlocked ? contato.phone : masked;
     const email = unlocked ? contato.email : masked;
+
 
     return (
         <div className="w-full py-6 border-b border-neutral-800 flex items-center">
@@ -57,8 +60,14 @@ export function Item({ contato, onEdit, onDelete }: { contato: Contato; onEdit: 
                     <Trash size={16} />
                 </button>
 
-                <button className="p-2 rounded-lg bg-transparent border border-[#303030] hover:bg-neutral-700 transition cursor-pointer">
-                    <LockKeyholeOpen size={16} />
+                <button
+                    className="p-2 rounded-lg bg-transparent border border-[#303030] hover:bg-neutral-700 transition cursor-pointer"
+                    onClick={() => {
+                        if (unlocked) lock();
+                        else onUnlock?.(); 
+                    }}
+                >
+                    {unlocked ? <LockKeyholeOpen size={16} /> : <LockKeyholeIcon size={16} />}
                 </button>
             </div>
         </div>

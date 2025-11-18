@@ -1,94 +1,17 @@
 services:
 
-  frontend:
-
-    container_name: guard-frontend
-
-    build:
-      context: ./guard-fronted
-      target: dev
-    depends_on:
-      backend:
-        condition: service_healthy
-
-    restart: always
-
-    volumes:
-      - ./guard-fronted:/usr/local/app
-      - /usr/local/app/node_modules
-      - /usr/local/app/.next
-
-    ports:
-      - "3000:3000"
-
-    networks:
-      - front-tier
-      - back-tier
-
-    environment:
-      - NODE_ENV=development
-
-  backend:
-
-    container_name: guard-backend
-
-    build:
-      context: ./guard-backend
-      target: dev
-
-    depends_on:
-      - db
-
-    restart: always
-
-    volumes:
-      - ./guard-backend:/usr/local/app
-      - /usr/local/app/node_modules
-
-    ports:
-      - "3001:3001"
-      - "127.0.0.1:9229:9229"
-
-    networks:
-      - back-tier
-
-    environment:
-      - NODE_ENV=development
-      - PORT=3001
-      - DATABASE_URL=postgresql://postgres:postgres@db:5432/guard
-      - JWT_SECRET=bf8713cc4089287dc4bde399c1ce18af92d8790ca6ddfd33c8613c5956e3ac17d8dd3694f21c03acb156f68034824a8eb577667c2e6f43fcacabbb710dfd27b6
-
-    healthcheck:
-      test: ["CMD", "nc", "-z", "localhost", "3001"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
-
   db:
     container_name: guard-postgres
-
     image: postgres:15-alpine
-
     restart: always
 
+    ports:
+      - '5432:5432'
     environment:
       POSTGRES_DB: guard
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-
+      POSTGRES_HOST_AUTH_METHOD: trust
     volumes:
       - "db-data:/var/lib/postgresql/data"
 
-    ports:
-      - "5432:5432"
-
-    networks:
-      - back-tier
-
 volumes:
   db-data:
-
-networks:
-  front-tier:
-  back-tier:

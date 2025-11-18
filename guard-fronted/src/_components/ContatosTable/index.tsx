@@ -5,9 +5,10 @@ import { DeletarContatoModal } from "../Modals/DeletarContatoModal";
 
 interface ContatosTableProps {
   contatos: Contato[];
+  onUnlock: () => void;
 }
 
-export const ContatosTable = ({ contatos }: ContatosTableProps) => {
+export const ContatosTable = ({ contatos, onUnlock }: ContatosTableProps) => {
   const [openEditModal, setOpenEditModal] = useState(false);
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const [selectedContato, setSelectedContato] = useState<Contato | null>(null);
@@ -37,6 +38,7 @@ export const ContatosTable = ({ contatos }: ContatosTableProps) => {
             contato={contato}
             onEdit={abrirModalDeEdicao}
             onDelete={abrirModalDeExclusao}
+            onUnlock={onUnlock}
           />
         ))}
       </div>
